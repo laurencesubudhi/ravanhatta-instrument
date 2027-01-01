@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ravanahatha share card</title>
+<style>
+  @font-face {
+    font-family: "Cormorant";
+    src: url("fonts/CormorantGaramond-SemiBold.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Cormorant";
+    src: url("fonts/CormorantGaramond-Italic.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: block;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #1A1B41;
+  }
+  .card {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    background:
+      radial-gradient(ellipse at 50% 42%, #FDF6E3 0%, #F6E7C8 62%, #EBD7B0 100%);
+    overflow: hidden;
+  }
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+  }
+  .mount {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .inner {
+    position: absolute;
+    left: 58px;
+    right: 58px;
+    top: 54px;
+    bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Cormorant", "Liberation Serif", serif;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 116px;
+    line-height: 0.84;
+    letter-spacing: 0.06em;
+    color: #1A1B41;
+    text-align: center;
+  }
+  .tag {
+    margin: 10px 0 0;
+    font-family: "Cormorant", "Liberation Serif", serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: 0.28em;
+    color: #C84B31;
+    text-align: center;
+    padding-left: 0.28em;
+  }
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    color: #D4AF37;
+  }
+  .ornament .line {
+    width: 86px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D4AF37 20%, #D4AF37 80%, transparent);
+  }
+  .stage {
+    margin-top: 8px;
+    width: 460px;
+    height: 268px;
+  }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <svg class="grain" width="1200" height="630" aria-hidden="true">
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="1200" height="630" filter="url(#paper)" />
+  </svg>
+  <svg class="mount" width="1200" height="630" viewBox="0 0 1200 630" aria-hidden="true">
+    <defs>
+      <linearGradient id="bamboo" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#A97834"/>
+        <stop offset="0.35" stop-color="#E6C97A"/>
+        <stop offset="0.7" stop-color="#C4963E"/>
+        <stop offset="1" stop-color="#8C5E28"/>
+      </linearGradient>
+      <radialGradient id="shell" cx="40%" cy="38%" r="70%">
+        <stop offset="0" stop-color="#E07A52"/>
+        <stop offset="0.55" stop-color="#C84B31"/>
+        <stop offset="1" stop-color="#7A2C1C"/>
+      </radialGradient>
+      <radialGradient id="skin" cx="42%" cy="40%" r="68%">
+        <stop offset="0" stop-color="#FFF8EC"/>
+        <stop offset="0.7" stop-color="#F3E0C0"/>
+        <stop offset="1" stop-color="#D7B98A"/>
+      </radialGradient>
+      <linearGradient id="bow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#E8D08A"/>
+        <stop offset="1" stop-color="#9A6B2E"/>
+      </linearGradient>
+    </defs>
+
+    <!-- mounted painting: indigo edge, terracotta textile band, gold rule -->
+    <rect x="0" y="0" width="1200" height="630" fill="none" stroke="#1A1B41" stroke-width="20"/>
+    <rect x="14" y="14" width="1172" height="602" fill="none" stroke="#C84B31" stroke-width="22"/>
+    <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#D4AF37" stroke-width="3"/>
+    <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#1A1B41" stroke-width="1.25"/>
+    <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#D4AF37" stroke-width="0.75" opacity="0.85"/>
+
+    <g id="flowers"></g>
+
+    <!-- corner rosettes sitting on the terracotta band -->
+    <g fill="none" stroke-linejoin="round">
+      <g id="rosette">
+        <circle r="11" fill="#1A1B41"/>
+        <circle r="8.2" fill="#FDF6E3"/>
+        <circle r="5.2" fill="#C84B31"/>
+        <circle r="2.3" fill="#D4AF37"/>
+      </g>
+    </g>
+    <use href="#rosette" x="26" y="26"/>
+    <use href="#rosette" x="1174" y="26"/>
+    <use href="#rosette" x="26" y="604"/>
+    <use href="#rosette" x="1174" y="604"/>
+  </svg>
+
+  <div class="inner">
+    <h1>Ravanahatha</h1>
+    <p class="tag">The desert fiddle</p>
+    <div class="ornament" aria-hidden="true">
+      <span class="line"></span>
+      <svg width="14" height="14" viewBox="0 0 14 14">
+        <path d="M7 0.6 L13.2 7 L7 13.4 L0.8 7 Z" fill="none" stroke="#D4AF37" stroke-width="1"/>
+        <circle cx="7" cy="7" r="1.5" fill="#C84B31"/>
+      </svg>
+      <span class="line"></span>
+    </div>
+    <svg class="stage" viewBox="0 0 460 268" aria-hidden="true">
+      <defs>
+        <linearGradient id="bamboo2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#A97834"/>
+          <stop offset="0.35" stop-color="#E6C97A"/>
+          <stop offset="0.7" stop-color="#C4963E"/>
+          <stop offset="1" stop-color="#8C5E28"/>
+        </linearGradient>
+        <radialGradient id="shell2" cx="40%" cy="38%" r="70%">
+          <stop offset="0" stop-color="#E07A52"/>
+          <stop offset="0.55" stop-color="#C84B31"/>
+          <stop offset="1" stop-color="#7A2C1C"/>
+        </radialGradient>
+        <radialGradient id="skin2" cx="42%" cy="40%" r="68%">
+          <stop offset="0" stop-color="#FFF8EC"/>
+          <stop offset="0.7" stop-color="#F3E0C0"/>
+          <stop offset="1" stop-color="#D7B98A"/>
+        </radialGradient>
+        <linearGradient id="bow2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#E8D08A"/>
+          <stop offset="1" stop-color="#9A6B2E"/>
+        </linearGradient>
+      </defs>
+      <!-- ground whisper -->
+      <ellipse cx="200" cy="252" rx="92" ry="7" fill="#1A1B41" opacity="0.07"/>
+
+      <!-- bow, kept to the right of the neck -->
+      <path d="M292 28 C 348 70, 356 150, 318 228" fill="none" stroke="url(#bow2)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M286 36 C 322 78, 326 156, 304 220" fill="none" stroke="#FBF6EA" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- bells -->
+      <g fill="#D4AF37" stroke="#8C5E28" stroke-width="0.6">
+        <circle cx="338" cy="118" r="6.2"/>
+        <circle cx="350" cy="130" r="5.4"/>
+        <circle cx="332" cy="134" r="5"/>
+        <circle cx="346" cy="146" r="4.6"/>
+        <circle cx="358" cy="116" r="4.2"/>
+      </g>
+      <g fill="#1A1B41">
+        <circle cx="338" cy="118" r="1.5"/>
+        <circle cx="350" cy="130" r="1.3"/>
+        <circle cx="332" cy="134" r="1.2"/>
+        <circle cx="346" cy="146" r="1.1"/>
+        <circle cx="358" cy="116" r="1"/>
+      </g>
+
+      <!-- neck -->
+      <rect x="168" y="18" width="22" height="168" rx="8" fill="url(#bamboo2)"/>
+      <ellipse cx="179" cy="48" rx="13" ry="3.2" fill="#8C5E28" opacity="0.55"/>
+      <ellipse cx="179" cy="92" rx="13" ry="3.2" fill="#8C5E28" opacity="0.45"/>
+      <ellipse cx="179" cy="136" rx="13" ry="3.2" fill="#8C5E28" opacity="0.4"/>
+      <!-- pegs -->
+      <g fill="#C4963E" stroke="#6B4420" stroke-width="0.6">
+        <rect x="128" y="40" width="42" height="8" rx="3" transform="rotate(-8 149 44)"/>
+        <rect x="186" y="62" width="46" height="8" rx="3" transform="rotate(7 209 66)"/>
+        <rect x="132" y="84" width="36" height="7" rx="3" transform="rotate(-6 150 87)"/>
+      </g>
+      <g fill="#FDF6E3">
+        <circle cx="132" cy="41" r="2.1"/>
+        <circle cx="230" cy="67" r="2.1"/>
+        <circle cx="136" cy="85" r="1.8"/>
+      </g>
+      <!-- nut and cord wraps -->
+      <rect x="166" y="22" width="26" height="6" rx="2" fill="#F4E4C4"/>
+      <rect x="164" y="168" width="30" height="7" rx="2" fill="#F4E4C4"/>
+      <rect x="166" y="178" width="26" height="5" rx="2" fill="#E7D3A8"/>
+
+      <!-- strings -->
+      <line x1="174" y1="26" x2="170" y2="198" stroke="#1A1B41" stroke-width="1.15"/>
+      <line x1="184" y1="26" x2="188" y2="198" stroke="#F7F1E3" stroke-width="1.35"/>
+
+      <!-- coconut resonator -->
+      <ellipse cx="179" cy="214" rx="58" ry="46" fill="url(#shell2)"/>
+      <ellipse cx="179" cy="210" rx="40" ry="31" fill="url(#skin2)"/>
+      <!-- hide stitches -->
+      <ellipse cx="179" cy="210" rx="37" ry="28" fill="none" stroke="#A33B28" stroke-width="1.15" stroke-dasharray="1.6 2.8" opacity="0.85"/>
+      <!-- bridge -->
+      <rect x="166" y="204" width="26" height="5" rx="1" fill="#5C3A1E"/>
+      <rect x="170" y="201" width="4" height="8" rx="0.6" fill="#3E2714"/>
+      <rect x="184" y="201" width="4" height="8" rx="0.6" fill="#3E2714"/>
+      <!-- spike through the shell -->
+      <rect x="173" y="252" width="12" height="10" rx="2" fill="#C4963E"/>
+    </svg>
+  </div>
+</div>
+<script>
+  const g = document.getElementById("flowers");
+  const petal = (x, y) => {
+    const ns = "http://www.w3.org/2000/svg";
+    const node = document.createElementNS(ns, "g");
+    node.setAttribute("transform", `translate(${x} ${y})`);
+    node.innerHTML = `
+      <g fill="#FDF6E3">
+        <ellipse cx="0" cy="-4.3" rx="1.55" ry="2.5"/>
+        <ellipse cx="0" cy="4.3" rx="1.55" ry="2.5"/>
+        <ellipse cx="-4.3" cy="0" rx="2.5" ry="1.55"/>
+        <ellipse cx="4.3" cy="0" rx="2.5" ry="1.55"/>
+      </g>
+      <circle r="1.7" fill="#D4AF37"/>
+    `;
+    g.appendChild(node);
+  };
+  // terracotta band centerline sits near 18–22; keep flowers clear of corner rosettes
+  const yTop = 18, yBot = 612, xLeft = 18, xRight = 1182;
+  for (let x = 58; x <= 1142; x += 36) {
+    petal(x, yTop);
+    petal(x, yBot);
+  }
+  for (let y = 58; y <= 572; y += 36) {
+    petal(xLeft, y);
+    petal(xRight, y);
+  }
+</script>
+</body>
+</html>
